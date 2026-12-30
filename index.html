@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Barber King</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Página de la barbería Barber King, con precios de corte, barba y corte con diseño. Permite armar una cita y enviarla por WhatsApp. Estilo minimalista con colores vivos y franjas de poste de barbero.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap">
+<style>
+/* Una columna amplia: portada, lista de precios, reserva. El poste de barbero es el detalle. */
+:root{--bg:#000;--card:#101012;--fg:#fff;--muted:#b9b9c2;--blue:#00e5ff;--red:#ff2d75;--yellow:#ffe600;--line:#34343c;--on-blue:#000;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 Manrope,system-ui,sans-serif}
+*{box-sizing:border-box}
+.pole{height:14px;background:repeating-linear-gradient(115deg,var(--red) 0 18px,#fff 18px 36px,var(--blue) 36px 54px,#fff 54px 72px);background-size:79.44px 100%;animation:spin 2.4s linear infinite}
+@keyframes spin{to{background-position:79.44px 0}}
+@media (prefers-reduced-motion:reduce){.pole{animation:none}html{scroll-behavior:auto}}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,.price,.brand{font-family:Unbounded,system-ui,sans-serif;text-wrap:balance}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px}
+.brand{font-weight:800;font-size:15px}
+h1{font-size:clamp(2.2rem,9vw,4.6rem);line-height:1.08;margin:36px 0 16px;font-weight:800}
+h1 span{background:var(--yellow);color:#0e1020;padding:0 .15em;display:inline-block;transform:rotate(-2deg)}
+.lead{color:var(--muted);max-width:44ch;font-size:18px}
+h2{font-size:1.5rem;margin:0 0 18px}
+section{padding-block:44px}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--blue);color:var(--on-blue);font:800 16px Manrope,system-ui,sans-serif;padding:14px 26px;text-decoration:none;cursor:pointer}
+.btn{background:var(--yellow)}
+.btn:hover{filter:brightness(1.12)}
+.brand,h2{color:var(--yellow)}
+.ghost{background:transparent;color:var(--fg);border:2px solid var(--fg);padding:8px 18px;font-size:14px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.menu{list-style:none;margin:0;padding:0;border-top:3px solid var(--fg)}
+.menu li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.menu b{display:block;font-size:19px}
+.menu small{color:var(--muted);font-size:14px}
+.price{font-weight:800;font-size:clamp(1.5rem,6vw,2.4rem);white-space:nowrap;color:var(--blue)}
+.menu li.star{background:var(--red);color:#0e1020;padding-inline:16px;border:0}
+.star small,.star .price{color:#0e1020}
+form{background:var(--card);border-radius:24px;padding:clamp(18px,4vw,32px);display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));border:2px solid var(--blue);box-shadow:8px 8px 0 var(--red)}
+label,legend{font-weight:800;font-size:14px}
+input:not([type=checkbox]):not([type=radio]),select{width:100%;margin-top:6px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:400 16px Manrope,system-ui,sans-serif}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.full{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.chips label{display:flex;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer}
+.chips label:has(:checked){border-color:var(--blue);background:var(--blue);color:var(--on-blue)}
+input[type=radio],input[type=checkbox]{accent-color:var(--yellow);margin:0}
+.chips input:checked{accent-color:#000;color-scheme:light}
+.total{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.total output{font:800 2rem Unbounded,system-ui,sans-serif}
+#msg{margin:0;color:var(--muted)}
+.phone{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.phone strong{font:800 1.3rem Unbounded,system-ui,sans-serif;user-select:all}
+footer{padding-block:28px;color:var(--muted);font-size:14px}
+.lcard{margin-top:22px;border-radius:22px;padding:22px;background:var(--yellow);color:#000;max-width:440px;display:grid;gap:14px}
+.lcard b{font:800 1.2rem Unbounded,system-ui,sans-serif}
+.stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.stamps span.promo:not(.on){background:#000;color:#fff;border-color:#000}
+.stamps span{aspect-ratio:1;min-width:0;border-radius:50%;border:3px dashed #000;display:grid;place-items:center;font:800 .85rem Unbounded,system-ui,sans-serif}
+.stamps span.on{background:#000;color:var(--yellow);border-style:solid}
+#lform{display:grid;gap:14px;max-width:440px}
+#lform .btn{justify-self:start}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+@media (max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="pole" aria-hidden="true"></div>
+<div class="wrap">
+<header><span class="brand">BARBER KING</span><a class="btn ghost" href="#reservar">Reservar</a></header>
+<main>
+<section>
+  <h1>Sal con <span>estilo</span> propio.</h1>
+  <p class="lead">Cortes de cabello, barba y diseños. Aparta tu cita en un minuto.</p>
+  <div class="acts"><a class="btn" href="#reservar">Reservar cita</a><a class="btn ghost" href="#lealtad">Mi tarjeta de lealtad</a></div>
+</section>
+<section aria-labelledby="p">
+  <h2 id="p">Precios</h2>
+  <ul class="menu">
+    <li><div><b>Corte de cabello</b><small>Clásico o moderno, como lo pidas</small></div><span class="price">$100</span></li>
+    <li><div><b>Barba</b><small>Recorte y perfilado</small></div><span class="price">$30</span></li>
+    <li class="star"><div><b>Corte con diseño</b><small>Líneas y figuras a tu gusto</small></div><span class="price">$120</span></li>
+  </ul>
+</section>
+<section aria-labelledby="h">
+  <h2 id="h">Horario</h2>
+  <ul class="menu">
+    <li><b>Miércoles a domingo</b><b>10 am a 8 pm</b></li>
+    <li><b>Lunes y martes</b><b>Cerrado</b></li>
+  </ul>
+</section>
+<section id="reservar" aria-labelledby="r">
+  <h2 id="r">Reserva tu cita</h2>
+  <form id="f">
+    <label class="full">Tu nombre<input id="nombre" required autocomplete="name"></label>
+    <fieldset class="full"><legend>Servicio</legend>
+      <div class="chips">
+        <label><input type="radio" name="s" value="Corte de cabello" data-p="100" checked>Corte</label>
+        <label><input type="radio" name="s" value="Corte con diseño" data-p="120">Corte con diseño</label>
+        <label><input type="radio" name="s" value="" data-p="0">Solo barba</label>
+        <label><input type="checkbox" id="barba">Barba +$30</label>
+      </div>
+    </fieldset>
+    <label>Día (miércoles a domingo)<input type="date" id="dia" required></label>
+    <label>Hora<select id="hora" required><option value="">Elige una hora</option><option value="10:00">10:00 am</option><option value="10:30">10:30 am</option><option value="11:00">11:00 am</option><option value="11:30">11:30 am</option><option value="12:00">12:00 pm</option><option value="12:30">12:30 pm</option><option value="13:00">1:00 pm</option><option value="13:30">1:30 pm</option><option value="14:00">2:00 pm</option><option value="14:30">2:30 pm</option><option value="15:00">3:00 pm</option><option value="15:30">3:30 pm</option><option value="16:00">4:00 pm</option><option value="16:30">4:30 pm</option><option value="17:00">5:00 pm</option><option value="17:30">5:30 pm</option><option value="18:00">6:00 pm</option><option value="18:30">6:30 pm</option><option value="19:00">7:00 pm</option><option value="19:30">7:30 pm</option></select></label>
+    <div class="full total"><div>Total <output id="total">$100</output></div><a class="btn" id="wa" href="https://wa.me/525630404020" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
+    <p class="full" id="msg" role="status">Tu cita queda apartada cuando te confirmemos por WhatsApp.</p>
+  </form>
+  <div class="phone"><span>WhatsApp o llamada:</span><strong id="num">+52 56 3040 4020</strong><button class="btn ghost" type="button" id="copy">Copiar número</button></div>
+</section>
+<section id="lealtad" aria-labelledby="l">
+  <h2 id="l">Tarjeta de lealtad</h2>
+  <p class="lead">En el sello 5 tienes 50% de descuento y al juntar 10, tu siguiente corte es gratis.</p>
+  <form id="lform" style="background:none;border:0;box-shadow:none;padding:0;grid-template-columns:minmax(0,1fr)">
+    <label>Tu nombre<input id="lnombre" required autocomplete="name"></label>
+    <label>Tu teléfono<input id="ltel" type="tel" required autocomplete="tel"></label>
+    <button class="btn" type="submit">Generar mi tarjeta</button>
+  </form>
+  <div id="lview" hidden>
+    <div class="lcard">
+      <b>BARBER KING</b>
+      <div><strong id="cnombre"></strong><br><span id="ctel"></span></div>
+      <div class="stamps" id="stamps"></div>
+      <div id="cestado" role="status"></div>
+    </div>
+    <div class="acts"><button class="btn" type="button" id="sellar">Poner sello (barbero)</button></div>
+    <div id="pinbox" hidden>
+      <form id="pinform" style="background:none;border:0;box-shadow:none;padding:14px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:end">
+        <label>Clave del barbero<input id="pin" type="password" inputmode="numeric" required></label>
+        <button class="btn" type="submit">Confirmar</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer>Barber King. Precios en pesos mexicanos.</footer>
+</div>
+<div class="pole" aria-hidden="true"></div>
+
+<script>
+const $=id=>document.getElementById(id), f=$('f'), barba=$('barba');
+const pad=n=>String(n).padStart(2,'0'), d=new Date();
+$('dia').min=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const sel=()=>f.querySelector('input[name=s]:checked');
+function upd(){
+  const solo=sel().value==='';
+  if(solo) barba.checked=true;
+  barba.disabled=solo;
+  $('total').textContent='$'+(Number(sel().dataset.p)+(barba.checked?30:0));
+}
+f.addEventListener('change',upd);
+// Enlace real a WhatsApp: el navegador lo abre sin bloquearlo
+function mensaje(){
+  const serv=[sel().value,barba.checked?'Barba':''].filter(Boolean).join(' + ');
+  const fecha=$('dia').value.split('-').reverse().join('/');
+  return `Hola Barber King, quiero reservar una cita.\nNombre: ${$('nombre').value}\nServicio: ${serv}\nDía: ${fecha}\nHora: ${$('hora').value}\nTotal: ${$('total').textContent}`;
+}
+const enlace=()=>{$('wa').href='https://wa.me/525630404020?text='+encodeURIComponent(mensaje());};
+// Lunes (1) y martes (2) está cerrado
+const cerrado=()=>$('dia').value&&[1,2].includes(new Date($('dia').value+'T12:00').getDay());
+const AVISO='Lunes y martes está cerrado. Elige de miércoles a domingo.';
+$('dia').addEventListener('change',()=>{$('dia').setCustomValidity(cerrado()?AVISO:'');$('msg').textContent=cerrado()?AVISO:'Tu cita queda apartada cuando te confirmemos por WhatsApp.';});
+f.addEventListener('input',enlace);
+f.addEventListener('change',enlace);
+f.addEventListener('submit',e=>{e.preventDefault();$('wa').click();});
+$('wa').addEventListener('click',e=>{
+  $('dia').setCustomValidity(cerrado()?AVISO:'');
+  if(!f.reportValidity()){e.preventDefault();return;}
+  if(new Date($('dia').value+'T'+$('hora').value)<new Date()){e.preventDefault();$('msg').textContent='Esa hora ya pasó. Elige otra.';return;}
+  enlace();
+  $('msg').textContent='Envía el mensaje en WhatsApp para pedir tu cita.';
+});
+$('copy').addEventListener('click',()=>{
+  const sinPortapapeles=()=>{const r=document.createRange();r.selectNodeContents($('num'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Número seleccionado';};
+  try{navigator.clipboard.writeText('+525630404020').then(()=>$('copy').textContent='Copiado',sinPortapapeles);}catch(e){sinPortapapeles();}
+});
+
+// Tarjeta de lealtad: se guarda en el teléfono del cliente
+const CLAVE='2580', META=10;
+let card=null;
+try{card=JSON.parse(localStorage.getItem('bk-card'));}catch(e){}
+const guardar=()=>{try{localStorage.setItem('bk-card',JSON.stringify(card));}catch(e){}};
+function pintar(){
+  if(!card) return;
+  $('lform').hidden=true;$('lview').hidden=false;
+  $('cnombre').textContent=card.n;$('ctel').textContent=card.t;
+  $('stamps').innerHTML=Array.from({length:META},(_,i)=>{const on=i<card.s;return `<span class="${on?'on':''}${i===4?' promo':''}">${i===4?'50%':on?'✂':i+1}</span>`;}).join('');
+  const lleno=card.s>=META;
+  $('cestado').textContent=lleno?'¡Tu corte gratis está listo!':card.s===5?'¡Tienes 50% de descuento! Llevas 5 de 10 sellos.':`Llevas ${card.s} de ${META} sellos.`;
+  $('sellar').textContent=lleno?'Canjear corte gratis (barbero)':'Poner sello (barbero)';
+}
+$('lform').addEventListener('submit',e=>{e.preventDefault();card={n:$('lnombre').value,t:$('ltel').value,s:0};guardar();pintar();});
+$('sellar').addEventListener('click',()=>{$('pinbox').hidden=false;$('pin').focus();});
+$('pinform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ok=$('pin').value===CLAVE;$('pin').value='';
+  if(!ok){$('cestado').textContent='Clave incorrecta.';return;}
+  card.s=card.s>=META?0:card.s+1;$('pinbox').hidden=true;guardar();pintar();
+});
+pintar();
+</script>
